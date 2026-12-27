@@ -10,7 +10,6 @@ h1{font-size:clamp(2.6rem,6vw,5rem)}h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 .hero p{font-size:1.25rem;max-width:30ch}.row{display:flex;flex-wrap:wrap;gap:.8rem}
 .visual{position:relative}.arch{aspect-ratio:4/5;max-height:78svh;margin-inline:auto;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--mist)}
 .arch img{width:100%;height:112%;object-fit:cover;object-position:50% 20%}
-#tooth{position:absolute;left:-18%;bottom:-6%;width:52%;aspect-ratio:1;filter:drop-shadow(0 24px 24px rgba(16,32,112,.3))}
 .sec{padding-block:clamp(4rem,9vw,8rem)}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .card{background:var(--mist);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.4rem;text-align:left;border:0;min-height:210px;justify-content:flex-end;transition:background .3s,color .3s}
@@ -29,6 +28,30 @@ h1{font-size:clamp(2.6rem,6vw,5rem)}h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 .inline{height:520px;border-radius:24px;overflow:hidden;border:1px solid #d5dcef}
 .final{text-align:center;background:var(--mist);padding-block:5rem}.final img{width:110px;margin:0 auto 1.5rem;mix-blend-mode:multiply}.final .row{justify-content:center}
 footer{padding-block:2rem 6rem;font-size:.95rem}
-@media(max-width:900px){.nav nav{display:none}.hero,.split{grid-template-columns:1fr}.rev .doc{order:2}.bento{grid-template-columns:1fr 1fr}.steps [data-list]{grid-template-columns:1fr 1fr}#tooth{left:-4%;width:44%}}
+@media(max-width:900px){.nav nav{display:none}.hero,.split{grid-template-columns:1fr}.rev .doc{order:2}.bento{grid-template-columns:1fr 1fr}.steps [data-list]{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.card,.card:nth-child(n){grid-column:auto;min-height:150px}.steps [data-list]{grid-template-columns:1fr}.nav .btn{padding:.6rem 1rem}}
 .arch img{margin-top:-9%;height:118%}
+
+.imp{height:280vh;background:var(--mist)}.imp-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;height:100%;padding-top:72px}
+#implant3d{width:100%;height:min(80svh,720px);filter:drop-shadow(0 30px 30px rgba(16,32,112,.22))}
+.imp ol{list-style:none;margin:2rem 0;padding:0}.imp li{border-left:3px solid #cfd8ef;padding:.2rem 0 .2rem 1.2rem;margin-bottom:1rem;opacity:.5;transition:opacity .3s,border-color .3s}
+.imp li.on{opacity:1;border-color:var(--navy)}.imp li h3{margin:0 0 .2rem;font-size:1.5rem}.imp li p{margin:0;max-width:38ch}
+.work{padding-block:clamp(4rem,8vw,7rem);background:var(--navy);color:#fff}.work h2{color:#fff}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.arrows{display:flex;gap:.5rem;margin-bottom:1rem}.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:none;color:#fff;font-size:1.2rem}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(1.25rem,(100% - 1200px)/2);padding:1.5rem max(1.25rem,(100% - 1200px)/2);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 min(360px,78vw);margin:0;scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}.rail figcaption{padding-top:.7rem}
+.band{background:var(--paper);color:var(--ink)}.band h2,.steps h3{color:var(--navy)}.line{background:#dbe2f4}.line i{background:var(--navy)}
+.inline{height:460px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}footer a{margin-right:1rem;display:inline-block;padding:.3rem 0}
+@media(max-width:900px){
+ .hero{min-height:0;gap:1.2rem;padding-top:.5rem}.visual{order:-1}.arch{aspect-ratio:1;max-height:42svh;width:min(100%,42svh)}
+ .arch img{margin-top:-6%;height:114%;object-position:50% 12%}
+ .hero h1{font-size:clamp(2.2rem,9vw,3.6rem);margin-bottom:.3em}.hero p{font-size:1.1rem}
+ .imp-grid{grid-template-columns:1fr;grid-template-rows:42svh auto;gap:0;align-content:start;padding-top:72px}
+ #implant3d{height:42svh}.imp h2{font-size:1.8rem}.imp ol{margin:.5rem 0 1rem}.imp li{display:none}.imp li.on{display:block}
+}
+@media(prefers-reduced-motion:reduce){.imp{height:auto;padding-block:3rem}.imp-pin{position:static;height:auto}.imp li{opacity:1;display:block}}
