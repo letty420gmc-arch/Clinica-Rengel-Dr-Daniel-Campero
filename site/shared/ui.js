@@ -76,6 +76,7 @@ export function openBooking(service) {
 function closeBooking() { bk.classList.remove('open'); lock(false); opener?.focus?.({ preventScroll: true }); }
 
 /* ---------- Virtual receptionist (scripted demo brain) ---------- */
+const openLink = (href) => el('a', { href, target: '_blank', rel: 'noopener' }).click();
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const svc = (id) => SERVICES.find((s) => s.id === id);
 const about = (id, extra) => ({ text: `${svc(id).name}: ${svc(id).long} ${extra || ''}`.trim(), chips: ['Agendar', '¿Cuánto cuesta?', 'Ubicación'], service: svc(id).name });
@@ -117,8 +118,8 @@ export function mountChat(root) {
   const add = (who, text) => { const m = el('div', { class: `msg ${who}` }, text); log.append(m); log.scrollTop = log.scrollHeight; return m; };
   const setChips = (list = []) => { chips.innerHTML = ''; list.forEach((c) => chips.append(el('button', { type: 'button', onclick: () => chip(c) }, c))); };
   const chip = (c) => {
-    if (c === 'Abrir mapa') return window.open(CLINIC.maps, '_blank', 'noopener');
-    if (c === 'Escribir por WhatsApp') return window.open(waLink(`Hola ${CLINIC.doctor}, ${lastUser || 'tengo una consulta'}`), '_blank', 'noopener');
+    if (c === 'Abrir mapa') return openLink(CLINIC.maps);
+    if (c === 'Escribir por WhatsApp') return openLink(waLink(`Hola ${CLINIC.doctor}, ${lastUser || 'tengo una consulta'}`));
     if (c === 'Agendar') return openBooking(lastService);
     if (c === 'Agendar urgencia') return openBooking('Dolor o urgencia');
     send(c);
