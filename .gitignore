@@ -1,0 +1,8 @@
+node_modules/
+dist/
+cook/refs/
+cook/stills/
+cook/compare/
+site/assets/
+*.zip
+site/node_modules/
